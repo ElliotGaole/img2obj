@@ -200,3 +200,35 @@ kubectl apply -f k8s/ingress.yaml
 ```
 
 Wait for rollout: `kubectl rollout status deploy/img2obj -n img2obj`
+
+
+## Event-Driven Architecture
+
+img2obj publishes domain events — consumers react without coupling.
+
+### Built-in Topics
+| Topic | Producer | Consumers |
+|-------|----------|-----------|
+| `item.created` | Item service | Search indexer, Notifications |
+| `item.updated` | Item service | Search indexer |
+| `order.paid` | Payment service | Fulfillment, Analytics, Email |
+
+### Publish
+```java
+events.publish(ItemCreatedEvent.builder()
+    .itemId(item.getId())
+    .tenantId(tenantId)
+    .timestamp(Instant.now())
+    .build());
+```
+
+### Consume
+```java
+@KafkaListener(topics = "item.created", groupId = "search-indexer")
+public void onItemCreated(ItemCreatedEvent event) {
+    searchIndex.index(event.getItemId());
+}
+```
+
+### Delivery Guarantee
+Exactly-once via Kafka transactions + idempotent consumers.
