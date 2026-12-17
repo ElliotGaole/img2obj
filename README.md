@@ -240,3 +240,17 @@ Include your OS, version and reproduction steps when reporting bugs.
 ## License
 [![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 > Watch the repo to receive release notifications.
+
+
+## Glossary
+
+| Term | Definition |
+|------|------------|
+| **Aggregate** | Cluster of domain entities treated as one unit |
+| **Repository** | Data access abstraction — Spring Data interface |
+| **DTO** | Data Transfer Object — shape for API I/O |
+| **Entity** | Persistent domain object (JPA `@Entity`) |
+| **Service** | Business logic layer |
+| **Controller** | HTTP endpoint handler |
+| **Persistence** | Database/storage concerns |
+| **Projection** | Optimized read model for specific queries |
