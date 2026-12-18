@@ -254,3 +254,22 @@ Include your OS, version and reproduction steps when reporting bugs.
 | **Controller** | HTTP endpoint handler |
 | **Persistence** | Database/storage concerns |
 | **Projection** | Optimized read model for specific queries |
+
+
+## Configuration
+
+img2obj uses environment variables or a `.env` file for configuration.
+
+### Required
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DATABASE_URL` | JDBC connection string | `jdbc:sqlite:img2obj.db` |
+| `LOG_LEVEL` | Logging level | `INFO` |
+
+### Optional
+| Variable | Description |
+|----------|-------------|
+| `CACHE_TTL` | Cache lifetime in seconds |
+| `FEATURE_NEW_UI` | Enable experimental UI |
+
+Copy `.env.example` to `.env` and edit accordingly.
